@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Exam Scheduler</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+        }
+
+        .navbar {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 24px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 40px 8%;
+        }
+
+        .container h1 {
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+
+        .container p {
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #1e3a5f;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Exam Scheduler</h2>
+        <a href="/">Home</a>
+    </div>
+
+    <div class="container">
+
+        <h1>Admin Dashboard</h1>
+
+        <p>Manage your college examination and syllabus system from one place.</p>
+
+        <div class="cards">
+
+           <a href="/faculty/" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <h3>👨‍🏫 Faculty</h3>
+        <p>Manage faculty information.</p>
+    </div>
+</a>
+
+            <a href="/students/" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <h3>👨‍🎓 Students</h3>
+        <p>Manage student information.</p>
+    </div>
+</a>
+
+           <a href="/subjects/" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <h3>📚 Subjects</h3>
+        <p>Manage subjects and courses.</p>
+    </div>
+</a>
+
+           <a href="/classrooms/" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <h3>🏫 Classrooms</h3>
+        <p>Manage classroom availability.</p>
+    </div>
+</a>
+
+           <a href="/syllabus-progress/" class="card">
+    <h3>Syllabus Progress</h3>
+    <p>Track syllabus completion</p>
+</a>
+
+            <a href="/exams/" class="card">
+    <h3>Exam Scheduler</h3>
+    <p>Generate exam timetable</p>
+</a>
+  
+     <a href="/generate-ai-timetable/" class="card">
+    <h3>🤖 AI Timetable Generator</h3>
+    <p>Automatically generate exam timetable using AI.</p>
+</a>
+
+    <a href="/time-slots/" class="card">
+    <h3>⏰ Time Slot Management</h3>
+    <p>Add and manage available examination time slots.</p>
+</a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

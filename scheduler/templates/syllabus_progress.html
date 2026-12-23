@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus Progress</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 { color: #1e3a5f; }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            max-width: 500px;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #1e3a5f;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1e3a5f;
+            color: white;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #1e3a5f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="/dashboard/" class="back">← Back to Dashboard</a>
+
+    <h1>Syllabus Progress</h1>
+
+    <div class="form-box">
+        <h2>Add Syllabus Progress</h2>
+
+        {% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Select Subject</label>
+            <select name="subject" required>
+                <option value="">Select Subject</option>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Select Faculty</label>
+            <select name="faculty" required>
+                <option value="">Select Faculty</option>
+                {% for faculty in faculties %}
+                <option value="{{ faculty.id }}">{{ faculty.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Total Topics</label>
+            <input type="number" name="total_topics" min="1" required>
+
+            <label>Completed Topics</label>
+            <input type="number" name="completed_topics" min="0" required>
+
+            <button type="submit">Save Progress</button>
+        </form>
+    </div>
+
+    <h2>Progress Records</h2>
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Faculty</th>
+            <th>Total Topics</th>
+            <th>Completed Topics</th>
+            <th>Progress</th>
+        </tr>
+
+        {% for item in progress %}
+        <tr>
+            <td>{{ item.subject }}</td>
+            <td>{{ item.faculty }}</td>
+            <td>{{ item.total_topics }}</td>
+            <td>{{ item.completed_topics }}</td>
+            <td>
+                {% if item.total_topics > 0 %}
+                    {{ item.completed_topics|floatformat:0 }} / {{ item.total_topics }}
+                    ({{ item.completed_topics|floatformat:0 }} topics completed)
+                {% else %}
+                    0
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No progress records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

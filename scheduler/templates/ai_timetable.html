@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Generated Timetable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #263b5e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background: #263b5e;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        .message {
+            text-align: center;
+            color: green;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            background: #263b5e;
+            padding: 10px 18px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🤖 AI Generated Exam Timetable</h1>
+
+    {% if success %}
+    <p style="text-align:center; color:green; font-weight:bold;">
+        ✅ {{ message }}
+    </p>
+{% else %}
+    <p style="text-align:center; color:red; font-weight:bold;">
+        ❌ {{ message }}
+    </p>
+{% endif %}
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Faculty</th>
+            <th>Classroom</th>
+            <th>Exam Date</th>
+            <th>Exam Time</th>
+        </tr>
+
+        {% for exam in exams %}
+        <tr>
+            <td>{{ exam.subject.name }}</td>
+            <td>{{ exam.faculty.name }}</td>
+            <td>{{ exam.classroom.room_number }}</td>
+            <td>{{ exam.exam_date }}</td>
+            <td>{{ exam.exam_time }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No exams available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/generate-ai-timetable/">🔄 Regenerate AI Timetable</a>
+    <a href="/download-timetable-pdf/">📄 Download Timetable PDF</a>
+
+    <a href="/dashboard/">Back to Dashboard</a>
+
+</body>
+</html>

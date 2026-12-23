@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 { color: #1e3a5f; }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            max-width: 500px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #1e3a5f;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1e3a5f;
+            color: white;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #1e3a5f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="/dashboard/" class="back">← Back to Dashboard</a>
+
+    <h1>Classroom Management</h1>
+
+    <div class="form-box">
+        <h2>Add New Classroom</h2>
+
+        {% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Room Number</label>
+            <input type="text" name="room_number" placeholder="Enter room number" required>
+
+            <label>Capacity</label>
+            <input type="number" name="capacity" min="1" placeholder="Enter capacity" required>
+
+            <label>Building</label>
+            <input type="text" name="building" placeholder="Enter building name" required>
+
+            <button type="submit">Add Classroom</button>
+        </form>
+    </div>
+
+    <h2>Classroom List</h2>
+
+    <table>
+        <tr>
+            <th>Room Number</th>
+            <th>Capacity</th>
+            <th>Building</th>
+        </tr>
+
+        {% for classroom in classrooms %}
+        <tr>
+            <td>{{ classroom.room_number }}</td>
+            <td>{{ classroom.capacity }}</td>
+            <td>{{ classroom.building }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No classroom records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
